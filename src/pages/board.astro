@@ -6,6 +6,7 @@ import drPamela from '../assets/dr.pamela.png';
 import drPermashwar from '../assets/dr-permashwar.png';
 import fahim from '../assets/fahim.png';
 import dahliaPhillips from '../assets/dahlia-phillips.jpg';
+import wellingtonPhillips from '../assets/wellington-phillips.jpg';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
@@ -47,10 +48,29 @@ const directors = [
   {
     name: 'Wellington Phillips',
     role: 'Vice President',
-    img: null,
+    img: wellingtonPhillips,
     initials: 'WP',
     tag: '',
     bio: 'Supports the Foundation through strategy, partnership development, and oversight of program operations across the Caribbean.',
+    interim: true,
+  },
+  {
+    name: 'Fahim Chowdhury',
+    role: 'Board Member',
+    img: fahim,
+    initials: 'FC',
+    tag: 'Corporate Governance · Technology & Operations Strategy',
+    bio: `Fahim Chowdhury is an Executive Director at JPMorgan Chase, with 25 years of technology and program delivery leadership across global financial services, including senior roles at Accenture and Argano. At CaribHealth Foundation, he brings that expertise to corporate governance and board structuring, and coordinates the international logistics behind the Foundation's medical equipment deployments across the Caribbean. He holds a dual Bachelor of Arts from Brown University.`,
+    quote: `I'm glad to bring the same rigor I use to run large-scale technology programs to how we govern and scale the Foundation's reach.`,
+    interim: false,
+  },
+  {
+    name: 'Dr. Ronald Dixon, MD',
+    role: 'Board Member',
+    img: null,
+    initials: 'RD',
+    tag: '',
+    bio: 'Serves on the board with responsibility for governance and financial stewardship, helping ensure the Foundation operates in accordance with its 501(c)(3) obligations.',
     interim: true,
   },
   {
@@ -64,16 +84,6 @@ const directors = [
     interim: false,
   },
   {
-    name: 'Fahim Chowdhury',
-    role: 'Board Member',
-    img: fahim,
-    initials: 'FC',
-    tag: 'Corporate Governance · Technology & Operations Strategy',
-    bio: `Fahim Chowdhury is an Executive Director at JPMorgan Chase, with 25 years of technology and program delivery leadership across global financial services, including senior roles at Accenture and Argano. At CaribHealth Foundation, he brings that expertise to corporate governance and board structuring, and coordinates the international logistics behind the Foundation's medical equipment deployments across the Caribbean. He holds a dual Bachelor of Arts from Brown University.`,
-    quote: `I'm glad to bring the same rigor I use to run large-scale technology programs to how we govern and scale the Foundation's reach.`,
-    interim: false,
-  },
-  {
     name: 'Dr. Balichand Permashwar, MD',
     role: 'Board Member',
     img: drPermashwar,
@@ -81,15 +91,6 @@ const directors = [
     tag: 'Family Medicine · Geriatrics',
     bio: `Adjunct Associate Professor of Family Medicine at Campbell University School of Osteopathic Medicine in North Carolina. He earned his medical degree from the University of the West Indies, Mona Campus in Jamaica, completed his residency in Family Medicine at Kings County Hospital in New York, and a geriatric fellowship at East Carolina University. Board certified in Family Medicine and Geriatrics, he practices as a hospitalist physician. A veteran of many medical missions to the Caribbean — spanning grassroots outreach to institutional collaboration — he founded and serves as Medical Director of the Internal Medicine Learning Collaborative, an online lecture series created for Caribbean physicians during the COVID-19 pandemic to sustain Continuing Medical Education when in-person gatherings were disrupted. He continually analyzes the impact of the Foundation's outreach with a focus on being more efficient, cost-effective, and a contributor to capacity building in the local healthcare sector.`,
     interim: false,
-  },
-  {
-    name: 'Dr. Ronald Dixon, MD',
-    role: 'Board Member',
-    img: null,
-    initials: 'RD',
-    tag: '',
-    bio: 'Serves on the board with responsibility for governance and financial stewardship, helping ensure the Foundation operates in accordance with its 501(c)(3) obligations.',
-    interim: true,
   },
   {
     name: 'Dahlia Phillips',
