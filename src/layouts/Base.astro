@@ -59,7 +59,10 @@ const orgJsonLd = {
   image: ogImage,
   email: ORG_EMAIL,
   foundingDate: '2024-03',
-  founder: { '@type': 'Person', name: 'Dr. Gyanprakash Ketwaroo' },
+  founder: [
+    { '@type': 'Person', name: 'Dr. Gyanprakash Ketwaroo' },
+    { '@type': 'Person', name: 'Wellington Phillips' },
+  ],
   description:
     'A Connecticut 501(c)(3) charitable organization improving access to high-quality medical care for underserved communities across the Caribbean.',
   address: {
