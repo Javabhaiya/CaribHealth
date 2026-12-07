@@ -33,6 +33,7 @@ const governance = [
 const directors = [
   {
     name: 'Dr. Gyanprakash Ketwaroo, MD',
+    founder: true,
     role: 'Founder, President & Chair',
     img: drKetwaroo,
     initials: 'GK',
@@ -48,6 +49,7 @@ const directors = [
   },
   {
     name: 'Wellington Phillips',
+    founder: true,
     role: 'Founder & Vice President',
     img: wellingtonPhillips,
     initials: 'WP',
@@ -103,6 +105,11 @@ const directors = [
     interim: true,
   },
 ];
+
+const boardGroups = [
+  { title: 'Founders', people: directors.filter((d) => d.founder) },
+  { title: 'Board Members', people: directors.filter((d) => !d.founder) },
+];
 ---
 
 <Base
@@ -131,40 +138,45 @@ const directors = [
       set strategy, approve budgets, and oversee program performance.
     </p>
 
-    <div class="board-grid">
-      {
-        directors.map((d) => (
-          <article class="director">
-            {d.img ? (
-              <Image
-                src={d.img}
-                alt={d.name}
-                width={136}
-                height={136}
-                class="avatar-img"
-                loading="eager"
-              />
-            ) : (
-              <div class="avatar-initials" aria-hidden="true">{d.initials}</div>
-            )}
-            <div class="director-body">
-              <h3>{d.name}</h3>
-              <div class="role">{d.role}</div>
-              {d.tag && <div class="director-tag">{d.tag}</div>}
-              <div class="director-detail">
-                {(Array.isArray(d.bio) ? d.bio : [d.bio]).map((para) => (
-                  <p>{para}</p>
-                ))}
-                {d.quote && <p class="director-quote">&ldquo;{d.quote}&rdquo;</p>}
-              </div>
-              <button type="button" class="bio-toggle" hidden aria-expanded="false">
-                Read more
-              </button>
-            </div>
-          </article>
-        ))
-      }
-    </div>
+    {
+      boardGroups.map((g) => (
+        <>
+          <h3 class="eyebrow board-group-h">{g.title}</h3>
+          <div class="board-grid">
+            {g.people.map((d) => (
+              <article class="director">
+                {d.img ? (
+                  <Image
+                    src={d.img}
+                    alt={d.name}
+                    width={136}
+                    height={136}
+                    class="avatar-img"
+                    loading="eager"
+                  />
+                ) : (
+                  <div class="avatar-initials" aria-hidden="true">{d.initials}</div>
+                )}
+                <div class="director-body">
+                  <h4>{d.name}</h4>
+                  <div class="role">{d.role}</div>
+                  {d.tag && <div class="director-tag">{d.tag}</div>}
+                  <div class="director-detail">
+                    {(Array.isArray(d.bio) ? d.bio : [d.bio]).map((para) => (
+                      <p>{para}</p>
+                    ))}
+                      {d.quote && <p class="director-quote">&ldquo;{d.quote}&rdquo;</p>}
+                    </div>
+                    <button type="button" class="bio-toggle" hidden aria-expanded="false">
+                      Read more
+                    </button>
+                  </div>
+                </article>
+            ))}
+          </div>
+        </>
+      ))
+    }
 
     <div class="govern-band">
       <p class="eyebrow" style="margin-bottom:1.5rem;">How We Govern</p>
@@ -201,9 +213,13 @@ const directors = [
     margin: 0 0 1.25rem;
     font-size: 1rem;
   }
+  .board-group-h {
+    margin: 2.25rem 0 1rem;
+  }
   .board-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    /* auto-fill keeps every card the same width, even in a short row */
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
     gap: 1.5rem;
   }
   .director {
@@ -245,7 +261,7 @@ const directors = [
     flex: 1;
     min-width: 0;
   }
-  .director-body h3 {
+  .director-body h4 {
     font-family: var(--serif);
     font-size: 1.08rem;
     font-weight: 600;
